@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mensaje de Amor - San Valentín</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: 'Times New Roman', Times, serif, sans-serif;
+            text-align: center;
+            overflow: hidden;
+            background: url('https://images.pexels.com/photos/1024967/pexels-photo-1024967.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1') no-repeat center center fixed;
+            background-size: cover;
+            transition: background 1s;
+        }
+        h1 {
+            color: #c6e639;
+            font-size: 3em;
+            animation: fadeIn 2s;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        #clock {
+            font-size: 4em;
+            margin: 20px;
+            color: #860ac0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        p {
+            color: #fff;
+            font-size: 2em;
+            animation: slideIn 2s;
+            display: none;
+            margin: 20px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            background-color: rgba(0,0,0,0.3);
+            padding: 15px;
+            border-radius: 10px;
+        }
+        .heart {
+            font-size: 5em;
+            animation: bounce 1s infinite;
+            color: #ff4d4d;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        #nextBtn {
+            margin-top: 20px;
+            padding: 10px 20px;
+            font-size: 1.2em;
+            color: white;
+            background-color: #22eb2c;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            display: none;
+            box-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        #nextBtn:hover {
+            background-color: #ff1a1a;
+            transform: scale(1.1);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <h1>¡"Feliz cumpleaños, mi amor 🎂❤️ Gracias por iluminar mi vida cada día.</h1>
+        <div id="clock">01:00</div>
+        <div id="messageContainer">
+            <p class="message" id="msg1">❤️❤️ El amor es una hermosa aventura. ❤️</p>
+            <p class="message" id="msg2">❤️ Cada día contigo es un regalo. ❤️</p>
+            <p class="message" id="msg3">❤️ Eres mi razón de sonreír. ❤️</p>
+            <p class="message" id="msg4">❤️ Siempre estaré a tu lado. ❤️</p>
+            <p class="message" id="msg5">❤️ Mi amor, eres único e irreemplazable. ❤️</p>
+            <p class="message" id="msg6">❤️ Eres el amor de mi vida. ❤️</p>
+            <p class="message" id="msg7">❤️ Eres el mejor regalo que he recibido. ❤️</p>
+        </div>
+        <div class="heart">❤️</div>
+        <button id="nextBtn">Siguiente</button>
+    </div>
+
+    <script>
+        const messages = document.querySelectorAll('.message');
+        const nextBtn = document.getElementById('nextBtn');
+        const clock = document.getElementById('clock');
+        const body = document.body;
+        let currentMessageIndex = 0;
+        let countdown = 60; // 1 minuto en segundos
+
+        const backgrounds = [
+            'url("images/img1.jpg")',
+            'url("images/img2.jpg")',
+            'url("images/img3.jpg")',
+            'url("images/img4.jpg")',
+            'url("images/img5.jpg")',
+            'url("images/img6.jpg")',
+            'url("images/img7.jpg")',
+        ];
+
+        let clockInterval;
+
+        function updateClock() {
+            const minutes = Math.floor(countdown / 60);
+            const seconds = countdown % 60;
+            clock.textContent = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+            
+            if (countdown <= 0) {
+                clearInterval(clockInterval);
+                showNextMessage();
+                // Reiniciar el contador para el siguiente mensaje
+                if (currentMessageIndex < messages.length) {
+                    countdown = 60;
+                    startClock();
+                }
+            }
+            
+            countdown--;
+        }
+
+        function startClock() {
+            clockInterval = setInterval(updateClock, 1000);
+        }
+
+        function showNextMessage() {
+            if (currentMessageIndex < messages.length) {
+                if (currentMessageIndex > 0) {
+                    messages[currentMessageIndex - 1].style.display = 'none';
+                }
+                messages[currentMessageIndex].style.display = 'block';
+                
+                // Cambiar el fondo
+                body.style.background = backgrounds[currentMessageIndex];
+                body.style.backgroundSize = 'cover';
+                body.style.backgroundPosition = 'center';
+                body.style.backgroundRepeat = 'no-repeat';
+                body.style.backgroundAttachment = 'fixed';
+
+                currentMessageIndex++;
+            }
+            
+            if (currentMessageIndex === messages.length) {
+                nextBtn.style.display = 'none';
+                clock.style.display = 'none';
+            }
+        }
+
+        // Mostrar el primer mensaje y el botón
+        messages[0].style.display = 'block';
+        nextBtn.style.display = 'block';
+        
+        // Iniciar el reloj
+        startClock();
+        
+        nextBtn.addEventListener('click', function() {
+            clearInterval(clockInterval);
+            showNextMessage();
+            if (currentMessageIndex < messages.length) {
+                countdown = 60;
+                startClock();
+            }
+        });
+    </script>
+</body>
+</html>
